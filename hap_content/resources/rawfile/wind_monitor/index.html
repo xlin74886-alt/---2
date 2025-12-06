@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WindMonitor Pro | 数字孪生全景监控</title>
+    
+    <!-- 外部样式表 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 调试控制台 -->
+    <div id="debug-console"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                <div class="logo-text">
+                    <h2>WindMonitor</h2>
+                    <span style="font-size:8px; color:#888; display:block; font-weight:400;">TWIN ENGINE v3.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    全景监控 (Overview)
+                </a>
+                <a href="history.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    历史趋势 (History)
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                    效能分析 (Analytics)
+                </a>
+                <a href="ai.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="7.5 4.21 12 6.81 16.5 4.21" />
+                        <polyline points="7.5 19.79 7.5 14.6 3 12" />
+                        <polyline points="21 12 16.5 14.6 16.5 19.79" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    AI分析 (AI)
+                </a>
+                <a href="blade-inspection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    叶片检测 (Inspection)
+                </a>
+                <a href="alerts.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    告警中心 (Alerts)
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    系统设置 (Settings)
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- 模型切换导航 -->
+        <div class="model-switcher-bar">
+            <a href="index.html" class="switch-btn active">风机头部</a>
+            <a href="model_internal.html" class="switch-btn">风机内部</a>
+            <a href="model_generator.html" class="switch-btn">发电器</a>
+            <a href="model_transformer.html" class="switch-btn">变电器</a>
+            <a href="model_bearing.html" class="switch-btn">风机轴承</a>
+        </div>
+        
+        <!-- 3D模型容器 -->
+        <div id="model-container"></div>
+
+        <!-- 加载提示 -->
+        <div id="model-loading">
+            <div>正在加载3D模型...</div>
+            <div id="model-loading-text">0%</div>
+            <div id="model-loading-bar">
+                <div id="model-loading-progress"></div>
+            </div>
+        </div>
+
+        <!-- HUD数据层 -->
+        <div class="hud-layer">
+            <!-- 右侧参数 -->
+            <div class="callout pos-power">
+                <div class="label">有功功率 (POWER)</div>
+                <div class="value-group">
+                    <span class="value" id="activePower">1850</span>
+                    <span class="unit">kW</span>
+                </div>
+            </div>
+
+            <div class="callout pos-load">
+                <div class="label">负载率 (LOAD)</div>
+                <div class="value-group">
+                    <span class="value" id="load">87</span>
+                    <span class="unit">%</span>
+                </div>
+            </div>
+
+            <div class="callout pos-eff">
+                <div class="label">系统效率 (EFF)</div>
+                <div class="value-group">
+                    <span class="value" style="color:var(--status-ok)" id="efficiencyDisplay">95.2</span>
+                    <span class="unit">%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <!-- 旋转速度控制 -->
+            <div style="margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                    <label style="font-size: 9px; color: #666; font-weight: 600;">旋转速度</label>
+                    <span id="rotation-speed-value" style="font-size: 9px; color: var(--brand-primary); font-weight: 700;">1.0</span>
+                </div>
+                <input type="range" id="rotation-speed" min="0" max="5" step="0.1" value="1">
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="btn-mini active" id="toggle-rotation" style="color: var(--status-ok)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                启动
+            </div>
+
+            <div class="btn-mini" id="explode-btn" style="color: var(--status-err)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 8v4m0 4h.01" />
+                </svg>
+                爆炸视图
+            </div>
+
+            <div class="btn-mini" id="hologram-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                全息模式
+            </div>
+
+            <div class="btn-mini" id="detail-btn" style="color: var(--status-warn)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                详解模式
+            </div>
+        </div>
+    </div>
+
+    <!-- 外部脚本 -->
+    <!-- Chart.js (可选) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- 本地 Three.js 库 -->
+    <script src="js/three.min.js"></script>
+    <script src="js/orbitControls.js"></script>
+    <script src="js/GLTFLoader.js"></script>
+    <!-- Draco 解码器（用于加载压缩模型）-->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.154.0/examples/js/loaders/DRACOLoader.js"></script>
+
+    <!-- 主逻辑 -->
+    <script src="main.js"></script>
+</body>
+</html>

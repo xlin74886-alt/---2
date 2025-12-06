@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI分析 - 风机智能监控系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                <div class="logo-text">
+                    <h2>WindMonitor</h2>
+                    <span style="font-size:8px; color:#888; display:block; font-weight:400;">TWIN ENGINE v3.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    全景监控 (Overview)
+                </a>
+                <a href="history.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    历史趋势 (History)
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                    效能分析 (Analytics)
+                </a>
+                <a href="ai.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="7.5 4.21 12 6.81 16.5 4.21" />
+                        <polyline points="7.5 19.79 7.5 14.6 3 12" />
+                        <polyline points="21 12 16.5 14.6 16.5 19.79" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    AI分析 (AI)
+                </a>
+                <a href="blade-inspection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    叶片检测 (Inspection)
+                </a>
+                <a href="alerts.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    告警中心 (Alerts)
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    系统设置 (Settings)
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部状态栏 -->
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <span>监控中心</span>
+                    <span class="separator">/</span>
+                    <span class="current">AI 分析</span>
+                </div>
+                <div class="top-actions">
+                    <div class="time-display" id="currentTime"></div>
+                </div>
+            </header>
+
+            <!-- AI分析内容 -->
+            <div class="ai-layout">
+                <!-- AI状态概览 -->
+                <div class="glass-card card-wide">
+                    <div class="card-title">
+                        <h3>🤖 AI引擎状态</h3>
+                        <span class="status-badge active">运行中</span>
+                    </div>
+                    <div class="ai-status-grid">
+                        <div class="ai-stat-box">
+                            <div class="ai-stat-icon">🧠</div>
+                            <div class="ai-stat-info">
+                                <div class="ai-stat-label">模型版本</div>
+                                <div class="ai-stat-value">v2.5.3</div>
+                            </div>
+                        </div>
+                        <div class="ai-stat-box">
+                            <div class="ai-stat-icon">⚡</div>
+                            <div class="ai-stat-info">
+                                <div class="ai-stat-label">推理速度</div>
+                                <div class="ai-stat-value">45ms</div>
+                            </div>
+                        </div>
+                        <div class="ai-stat-box">
+                            <div class="ai-stat-icon">🎯</div>
+                            <div class="ai-stat-info">
+                                <div class="ai-stat-label">准确率</div>
+                                <div class="ai-stat-value">96.8%</div>
+                            </div>
+                        </div>
+                        <div class="ai-stat-box">
+                            <div class="ai-stat-icon">📊</div>
+                            <div class="ai-stat-info">
+                                <div class="ai-stat-label">今日分析</div>
+                                <div class="ai-stat-value">1,247次</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 异常检测 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>🔍 实时异常检测</h3>
+                    </div>
+                    <div class="anomaly-list">
+                        <div class="anomaly-item normal">
+                            <div class="anomaly-header">
+                                <span class="anomaly-type">振动模式</span>
+                                <span class="anomaly-score normal">正常</span>
+                            </div>
+                            <div class="anomaly-confidence">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill normal" style="width: 98%"></div>
+                                </div>
+                                <span class="confidence-text">置信度: 98%</span>
+                            </div>
+                        </div>
+                        <div class="anomaly-item warning">
+                            <div class="anomaly-header">
+                                <span class="anomaly-type">温度趋势</span>
+                                <span class="anomaly-score warning">异常</span>
+                            </div>
+                            <div class="anomaly-confidence">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill warning" style="width: 76%"></div>
+                                </div>
+                                <span class="confidence-text">置信度: 76%</span>
+                            </div>
+                            <div class="anomaly-detail">检测到温度上升趋势异常，建议关注</div>
+                        </div>
+                        <div class="anomaly-item normal">
+                            <div class="anomaly-header">
+                                <span class="anomaly-type">电流波形</span>
+                                <span class="anomaly-score normal">正常</span>
+                            </div>
+                            <div class="anomaly-confidence">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill normal" style="width: 94%"></div>
+                                </div>
+                                <span class="confidence-text">置信度: 94%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 故障预测 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>📈 智能预测</h3>
+                    </div>
+                    <div class="prediction-cards">
+                        <div class="prediction-card low-risk">
+                            <div class="prediction-icon">🔩</div>
+                            <div class="prediction-content">
+                                <div class="prediction-title">轴承状态</div>
+                                <div class="prediction-health">健康度: 87%</div>
+                                <div class="prediction-time">预计剩余寿命: 8-10个月</div>
+                                <div class="risk-indicator low">低风险</div>
+                            </div>
+                        </div>
+                        <div class="prediction-card medium-risk">
+                            <div class="prediction-icon">⚙️</div>
+                            <div class="prediction-content">
+                                <div class="prediction-title">齿轮箱</div>
+                                <div class="prediction-health">健康度: 72%</div>
+                                <div class="prediction-time">建议3个月内检查</div>
+                                <div class="risk-indicator medium">中风险</div>
+                            </div>
+                        </div>
+                        <div class="prediction-card low-risk">
+                            <div class="prediction-icon">💨</div>
+                            <div class="prediction-content">
+                                <div class="prediction-title">叶片系统</div>
+                                <div class="prediction-health">健康度: 92%</div>
+                                <div class="prediction-time">状态良好</div>
+                                <div class="risk-indicator low">低风险</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI推荐建议 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>💡 智能建议</h3>
+                    </div>
+                    <div class="recommendations">
+                        <div class="recommendation-item priority-high">
+                            <div class="recommendation-header">
+                                <span class="priority-badge high">高优先级</span>
+                                <span class="recommendation-time">2小时前</span>
+                            </div>
+                            <div class="recommendation-title">温度控制优化建议</div>
+                            <div class="recommendation-desc">
+                                AI检测到齿轮箱温度在下午时段持续偏高。建议调整冷却系统运行策略，在13:00-17:00时段提高冷却效率20%，预计可降低温度3-5°C。
+                            </div>
+                            <div class="recommendation-actions">
+                                <button class="btn-accept">✓ 采纳</button>
+                                <button class="btn-detail">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="recommendation-item priority-medium">
+                            <div class="recommendation-header">
+                                <span class="priority-badge medium">中优先级</span>
+                                <span class="recommendation-time">5小时前</span>
+                            </div>
+                            <div class="recommendation-title">维护计划调整</div>
+                            <div class="recommendation-desc">
+                                基于当前运行数据分析，建议将下次维护时间从12月15日提前至12月8日，可有效避免潜在故障风险。
+                            </div>
+                            <div class="recommendation-actions">
+                                <button class="btn-accept">✓ 采纳</button>
+                                <button class="btn-detail">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="recommendation-item priority-low">
+                            <div class="recommendation-header">
+                                <span class="priority-badge low">低优先级</span>
+                                <span class="recommendation-time">1天前</span>
+                            </div>
+                            <div class="recommendation-title">能效优化方案</div>
+                            <div class="recommendation-desc">
+                                AI发现在低负载运行时段（22:00-06:00），可通过调整转速曲线降低能耗约8%，不影响产出效率。
+                            </div>
+                            <div class="recommendation-actions">
+                                <button class="btn-accept">✓ 采纳</button>
+                                <button class="btn-detail">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模式识别 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>🎨 运行模式识别</h3>
+                    </div>
+                    <div class="pattern-recognition">
+                        <div class="current-pattern">
+                            <div class="pattern-label">当前识别模式</div>
+                            <div class="pattern-name">稳定高负载运行</div>
+                            <div class="pattern-confidence">识别置信度: 94%</div>
+                        </div>
+                        <div class="pattern-history">
+                            <div class="pattern-timeline">
+                                <div class="timeline-item">
+                                    <span class="timeline-time">14:30</span>
+                                    <span class="timeline-pattern">高负载</span>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-time">12:15</span>
+                                    <span class="timeline-pattern">正常运行</span>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-time">09:00</span>
+                                    <span class="timeline-pattern">启动</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学习进度 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>📚 模型学习进度</h3>
+                    </div>
+                    <div class="learning-progress">
+                        <div class="progress-item">
+                            <div class="progress-info">
+                                <span class="progress-label">振动分析模型</span>
+                                <span class="progress-percent">92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%; background: linear-gradient(90deg, #7ec8e3, #5fb894);"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-info">
+                                <span class="progress-label">温度预测模型</span>
+                                <span class="progress-percent">88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%; background: linear-gradient(90deg, #7ec8e3, #5fb894);"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-info">
+                                <span class="progress-label">故障诊断模型</span>
+                                <span class="progress-percent">95%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 95%; background: linear-gradient(90deg, #7ec8e3, #5fb894);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="ai.js"></script>
+</body>
+
+</html>

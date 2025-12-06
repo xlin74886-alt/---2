@@ -1,0 +1,36 @@
+{
+  "num_class": 6,
+  "num_features": 21,
+  "num_trees": 1200,
+  "fault_names": [
+    "正常",
+    "齿面磨损",
+    "齿面点蚀",
+    "齿轮断裂",
+    "润滑不良",
+    "轴承故障"
+  ],
+  "feature_names": [
+    "wind_speed",
+    "rpm",
+    "active_power",
+    "ambient_temp",
+    "humidity",
+    "gearbox_oil_temp",
+    "gearbox_vibration",
+    "mesh_vibration",
+    "gearbox_bearing_vibration",
+    "mesh_sound_freq",
+    "gearbox_pressure",
+    "filter_pressure_diff",
+    "oil_level",
+    "bearing_temp",
+    "bearing_vibration_displacement",
+    "bearing_vibration_velocity",
+    "bearing_sound_level",
+    "radial_vibration",
+    "axial_vibration",
+    "efficiency",
+    "generator_vibration"
+  ]
+}

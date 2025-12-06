@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>AI助手 - DAYU800 风机监控系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai-assistant.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                <div class="logo-text">
+                    <h2>WindMonitor</h2>
+                    <span style="font-size:8px; color:#888; display:block; font-weight:400;">TWIN ENGINE v3.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    全景监控 (Overview)
+                </a>
+                <a href="history.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    历史趋势 (History)
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                    效能分析 (Analytics)
+                </a>
+                <a href="ai.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v1a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-1a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5z"/>
+                        <path d="M8 15h.01M16 15h.01M10 18h4"/>
+                    </svg>
+                    结冰预警分析 (Ice Alert)
+                </a>
+                <a href="gear-fault.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"/>
+                    </svg>
+                    齿轮故障预警 (Gear Fault)
+                </a>
+                <a href="blade-inspection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    叶片检测 (Inspection)
+                </a>
+                <a href="bird-protection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2c-2 0-4 2-6 6s-3 6-3 8 2 4 4 4h10c2 0 4-2 4-4s-1-4-3-8-4-6-6-6z" />
+                        <path d="M12 18v2" />
+                        <circle cx="12" cy="9" r="1" fill="currentColor"/>
+                    </svg>
+                    鸟类保护 (Bird Protection)
+                </a>
+                <a href="alerts.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    告警中心 (Alerts)
+                </a>
+                <a href="ai-assistant.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+                        <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
+                        <path d="M8 15c.5 1 1.5 2 4 2s3.5-1 4-2"/>
+                    </svg>
+                    AI助手 (AI Assistant)
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    系统设置 (Settings)
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部状态栏 -->
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <span>监控中心</span>
+                    <span class="separator">/</span>
+                    <span class="current">AI智能助手</span>
+                </div>
+                <div class="top-actions">
+                    <span class="time-display" id="currentTime">--:--:--</span>
+                    <span style="font-size: 11px; color: #0078d4; font-weight: 600;" id="modelStatus">🔄 初始化中...</span>
+                </div>
+            </header>
+
+            <!-- AI助手容器 -->
+            <div class="ai-assistant-container">
+                <!-- 左侧：对话区 -->
+                <div class="chat-section">
+                    <!-- 头部 -->
+                    <div class="chat-header">
+                        <div class="header-left">
+                            <div class="ai-avatar">🌀</div>
+                            <div class="ai-info">
+                                <h3>风机智能助手</h3>
+                                <p class="ai-status" id="aiStatus">在线 • 豆包大模型</p>
+                            </div>
+                        </div>
+                        <div class="header-right">
+                            <button class="btn-icon" onclick="toggleKnowledgeBase()" title="知识库">
+                                📚
+                            </button>
+                            <button class="btn-icon" onclick="clearChat()" title="清空对话">
+                                🗑️
+                            </button>
+                            <button class="btn-icon" onclick="exportChat()" title="导出对话">
+                                📥
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 消息列表 -->
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- 欢迎消息 -->
+                        <div class="message-wrapper assistant">
+                            <div class="message-avatar">🌀</div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    <p>你好！我是DAYU800风机智能助手，基于豆包大模型为您服务。</p>
+                                    <p>我可以帮助您：</p>
+                                    <ul>
+                                        <li>📊 解答风机运行相关问题</li>
+                                        <li>⚙️ 分析设备故障和异常</li>
+                                        <li>📈 提供数据分析建议</li>
+                                        <li>🔧 推荐维护和优化方案</li>
+                                        <li>❓ 解答技术问题</li>
+                                    </ul>
+                                    <p>请随时向我提问！</p>
+                                </div>
+                                <div class="message-time">刚刚</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 输入区 -->
+                    <div class="chat-input-area">
+                        <!-- 快捷问题 -->
+                        <div class="quick-questions" id="quickQuestions">
+                            <button class="quick-btn" onclick="askQuestion('当前风机运行状态如何？')">
+                                当前风机运行状态如何？
+                            </button>
+                            <button class="quick-btn" onclick="askQuestion('如何判断轴承是否需要维护？')">
+                                如何判断轴承是否需要维护？
+                            </button>
+                            <button class="quick-btn" onclick="askQuestion('解释一下齿轮箱振动异常的原因')">
+                                齿轮箱振动异常的原因
+                            </button>
+                            <button class="quick-btn" onclick="askQuestion('风机结冰预警的处理流程是什么？')">
+                                结冰预警处理流程
+                            </button>
+                        </div>
+
+                        <!-- 输入框 -->
+                        <div class="input-container">
+                            <textarea 
+                                id="userInput" 
+                                placeholder="输入您的问题... (Shift+Enter 换行, Enter 发送)"
+                                rows="1"
+                                onkeydown="handleKeyDown(event)"
+                            ></textarea>
+                            <button class="btn-send" id="sendBtn" onclick="sendMessage()">
+                                <span id="sendBtnText">发送</span>
+                                <span id="sendBtnIcon">📤</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 知识库弹窗 -->
+    <div class="knowledge-modal" id="knowledgeModal">
+        <div class="knowledge-content">
+            <div class="knowledge-header">
+                <h3>📚 风机知识库</h3>
+                <button class="btn-close" onclick="toggleKnowledgeBase()">✕</button>
+            </div>
+            <div class="knowledge-body" id="knowledgeBody">
+                <div class="knowledge-loading">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局配置 -->
+    <script src="config.js"></script>
+    <!-- 知识库数据 -->
+    <script src="knowledge-base.js"></script>
+    <script src="ai-assistant.js"></script>
+</body>
+</html>

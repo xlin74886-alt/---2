@@ -1,0 +1,677 @@
+/* ============ 数据分析页面样式 ============ */
+/* 针对800x1280横屏分辨率优化 */
+
+/* 分析网格布局 */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px 15px;
+}
+
+.card-large {
+    grid-column: span 2;
+}
+
+.card-medium {
+    grid-column: span 2;
+}
+
+.card-wide {
+    grid-column: span 2;
+}
+
+.card-full {
+    grid-column: 1 / -1;
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 120, 212, 0.15);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0, 120, 212, 0.08);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 120, 212, 0.12);
+    border-color: rgba(0, 120, 212, 0.3);
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 120, 212, 0.1);
+}
+
+.card-title h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 健康度评分 */
+.health-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.score-circle {
+    position: relative;
+}
+
+.score-circle svg {
+    transform: rotate(-90deg);
+}
+
+.score-text {
+    font-size: 22px;
+    font-weight: 700;
+    fill: #333;
+}
+
+.score-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.score-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #666;
+}
+
+.score-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.score-dot.excellent {
+    background: #5fb894;
+}
+
+.score-dot.good {
+    background: #7ec8e3;
+}
+
+.score-dot.normal {
+    background: #e8a86d;
+}
+
+.score-item strong {
+    margin-left: auto;
+    color: #333;
+}
+
+/* 能耗分析 */
+.energy-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card-medium .energy-stats {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.energy-item {
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(0, 120, 212, 0.05) 0%, rgba(0, 188, 242, 0.05) 100%);
+    border: 1px solid rgba(0, 120, 212, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.energy-item:hover {
+    background: linear-gradient(135deg, rgba(0, 120, 212, 0.1) 0%, rgba(0, 188, 242, 0.1) 100%);
+    border-color: rgba(0, 120, 212, 0.2);
+}
+
+.energy-label {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.energy-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0078d4;
+    margin-bottom: 4px;
+    font-family: 'Consolas', monospace;
+}
+
+.energy-value .unit {
+    font-size: 11px;
+    color: #666;
+    font-weight: 400;
+    margin-left: 2px;
+}
+
+.energy-trend {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.energy-trend.up {
+    color: var(--status-ok);
+}
+
+.energy-trend.down {
+    color: var(--status-err);
+}
+
+.energy-trend svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* 图表图例 */
+.chart-legend {
+    display: flex;
+    gap: 10px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    color: #666;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* 故障预测 */
+.prediction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-medium .prediction-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.prediction-item {
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.prediction-item.low {
+    border-left: 4px solid #10b981;
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.05), transparent);
+}
+
+.prediction-item.medium {
+    border-left: 4px solid #f59e0b;
+    background: linear-gradient(to right, rgba(245, 158, 11, 0.05), transparent);
+}
+
+.prediction-item.high {
+    border-left: 4px solid #ef4444;
+    background: linear-gradient(to right, rgba(239, 68, 68, 0.05), transparent);
+}
+
+.prediction-title {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 12px;
+}
+
+.risk-level {
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.risk-level.low {
+    background: rgba(16, 124, 16, 0.2);
+    color: var(--status-ok);
+}
+
+.risk-level.medium {
+    background: rgba(255, 185, 0, 0.2);
+    color: var(--status-warn);
+}
+
+.risk-level.high {
+    background: rgba(209, 52, 56, 0.2);
+    color: var(--status-err);
+}
+
+.prediction-bar {
+    height: 5px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.prediction-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--status-ok), var(--status-warn), var(--status-err));
+    border-radius: 3px;
+}
+
+.prediction-info {
+    font-size: 9px;
+    color: #666;
+}
+
+/* 温度热力图 */
+.heatmap-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-medium .heatmap-container canvas {
+    width: 100%;
+    height: auto;
+}
+
+.heatmap-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    color: #666;
+}
+
+.gradient-bar {
+    flex: 1;
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #7ec8e3, #e8a86d, #d13438);
+}
+
+/* 运行模式分析 */
+.mode-analysis {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+}
+
+.mode-chart {
+    position: relative;
+}
+
+.mode-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mode-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(0, 120, 212, 0.03);
+    border: 1px solid rgba(0, 120, 212, 0.08);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.mode-stat-item:hover {
+    background: rgba(0, 120, 212, 0.06);
+    border-color: rgba(0, 120, 212, 0.15);
+}
+
+.mode-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
+
+.mode-percentage {
+    font-weight: 700;
+    color: #0078d4;
+    font-size: 12px;
+}
+
+/* 智能洞察 */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.insight-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid;
+    align-items: flex-start;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.insight-card.excellent {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.1));
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.insight-card.warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(245, 158, 11, 0.1));
+    border-color: rgba(245, 158, 11, 0.2);
+}
+
+.insight-card.info {
+    background: linear-gradient(135deg, rgba(0, 120, 212, 0.05), rgba(0, 120, 212, 0.1));
+    border-color: rgba(0, 120, 212, 0.2);
+}
+
+.insight-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.insight-card.excellent .insight-icon {
+    background: #10b981;
+    color: white;
+}
+
+.insight-card.warning .insight-icon {
+    background: #f59e0b;
+    color: white;
+}
+
+.insight-card.info .insight-icon {
+    background: #0078d4;
+    color: white;
+}
+
+.insight-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.insight-content h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 6px;
+}
+
+.insight-content p {
+    font-size: 11px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+/* 筛选器 */
+.filter-select-sm {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 10px;
+    background: white;
+    cursor: pointer;
+}
+
+.filter-select-sm:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+}
+
+/* 图表画布优化 */
+canvas {
+    max-height: 220px;
+    width: 100%;
+}
+
+#compareChart {
+    max-height: 240px;
+}
+
+#energyChart {
+    max-height: 180px;
+}
+
+#spectrumChart {
+    max-height: 200px;
+}
+
+#heatmapChart {
+    max-height: 180px;
+}
+
+#modeChart {
+    max-height: 200px;
+}
+
+/* 侧边栏底部 */
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+}
+
+.user-role {
+    font-size: 10px;
+    color: #888;
+}
+
+/* 面包屑导航 */
+.separator {
+    margin: 0 8px;
+    color: #ccc;
+}
+
+.current {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+/* 顶部操作区 */
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-icon-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon-action:hover {
+    background: #005a9e;
+}
+
+.btn-icon-action svg {
+    width: 14px;
+    height: 14px;
+}
+
+.time-display {
+    font-size: 11px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* 针对800x1280横屏分辨率的特殊优化 */
+@media (max-width: 1280px) and (max-height: 800px) {
+    .analytics-grid {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    
+    .glass-card {
+        padding: 8px;
+    }
+    
+    .card-title {
+        margin-bottom: 6px;
+        padding-bottom: 5px;
+    }
+    
+    .card-title h3 {
+        font-size: 11px;
+    }
+    
+    .health-score {
+        gap: 10px;
+    }
+    
+    .score-circle svg {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .score-text {
+        font-size: 20px;
+    }
+    
+    canvas {
+        max-height: 180px;
+    }
+    
+    #compareChart {
+        max-height: 200px;
+    }
+    
+    .insights-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .insight-card {
+        padding: 8px;
+    }
+    
+    .insight-content h4 {
+        font-size: 10px;
+    }
+    
+    .insight-content p {
+        font-size: 8px;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+    .card-large, .card-wide, .card-medium {
+        grid-column: 1 / -1;
+    }
+    
+    .mode-analysis {
+        grid-template-columns: 1fr;
+    }
+    
+    .health-score {
+        flex-direction: column;
+    }
+    
+    .insights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .insight-card {
+        flex-direction: row;
+        text-align: left;
+    }
+}
+
+@media (max-width: 768px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .energy-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .insight-card {
+        flex-direction: row;
+        text-align: left;
+    }
+}

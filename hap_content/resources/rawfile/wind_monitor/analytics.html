@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析 - 风机智能监控系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="analytics.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                <div class="logo-text">
+                    <h2>WindMonitor</h2>
+                    <span style="font-size:10px; color:#888; display:block; font-weight:400;">TWIN ENGINE v3.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    全景监控 (Overview)
+                </a>
+                <a href="history.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    历史趋势 (History)
+                </a>
+                <a href="analytics.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                    效能分析 (Analytics)
+                </a>
+                <a href="ai.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="7.5 4.21 12 6.81 16.5 4.21" />
+                        <polyline points="7.5 19.79 7.5 14.6 3 12" />
+                        <polyline points="21 12 16.5 14.6 16.5 19.79" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    AI分析 (AI)
+                </a>
+                <a href="blade-inspection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    叶片检测 (Inspection)
+                </a>
+                <a href="alerts.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    告警中心 (Alerts)
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    系统设置 (Settings)
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部状态栏 -->
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <span>监控中心</span>
+                    <span class="separator">/</span>
+                    <span class="current">数据分析</span>
+                </div>
+                <div class="top-actions">
+                    <button class="btn-icon-action">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        生成报告
+                    </button>
+                    <div class="time-display" id="currentTime"></div>
+                </div>
+            </header>
+
+            <!-- 分析概览 -->
+            <div class="analytics-grid">
+                <!-- 关键指标对比 -->
+                <div class="glass-card card-large">
+                    <div class="card-title">
+                        <h3>关键指标对比分析</h3>
+                        <select class="filter-select-sm" id="compareRange">
+                            <option value="7d">最近7天</option>
+                            <option value="30d" selected>最近30天</option>
+                            <option value="90d">最近90天</option>
+                        </select>
+                    </div>
+                    <canvas id="compareChart"></canvas>
+                </div>
+
+                <!-- 能耗分析 -->
+                <div class="glass-card card-medium">
+                    <div class="card-title">
+                        <h3>能耗分析</h3>
+                    </div>
+                    <div class="energy-stats">
+                        <div class="energy-item">
+                            <div class="energy-label">日均能耗</div>
+                            <div class="energy-value">324.5<span class="unit">kWh</span></div>
+                            <div class="energy-trend down">
+                                <svg viewBox="0 0 16 16" fill="none">
+                                    <path d="M12 6L8 10 4 6" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                                较上月降低 5.2%
+                            </div>
+                        </div>
+                        <div class="energy-item">
+                            <div class="energy-label">运行效率</div>
+                            <div class="energy-value">88.3<span class="unit">%</span></div>
+                            <div class="energy-trend up">
+                                <svg viewBox="0 0 16 16" fill="none">
+                                    <path d="M4 10L8 6 12 10" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                                较上月提升 2.1%
+                            </div>
+                        </div>
+                    </div>
+                    <canvas id="energyChart"></canvas>
+                </div>
+
+                <!-- 频谱分析 -->
+                <div class="glass-card card-medium">
+                    <div class="card-title">
+                        <h3>振动频谱分析</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><i class="legend-dot" style="background:#7ec8e3"></i>X轴</span>
+                            <span class="legend-item"><i class="legend-dot" style="background:#a8d8f0"></i>Y轴</span>
+                            <span class="legend-item"><i class="legend-dot" style="background:#5fb894"></i>Z轴</span>
+                        </div>
+                    </div>
+                    <canvas id="spectrumChart"></canvas>
+                </div>
+
+                <!-- 温度热力图 -->
+                <div class="glass-card card-medium">
+                    <div class="card-title">
+                        <h3>温度分布</h3>
+                    </div>
+                    <div class="heatmap-container">
+                        <canvas id="heatmapChart"></canvas>
+                        <div class="heatmap-legend">
+                            <span>低温</span>
+                            <div class="gradient-bar"></div>
+                            <span>高温</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 运行模式分析 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>运行模式分析</h3>
+                    </div>
+                    <div class="mode-analysis">
+                        <div class="mode-chart">
+                            <canvas id="modeChart"></canvas>
+                        </div>
+                        <div class="mode-stats">
+                            <div class="mode-stat-item">
+                                <div class="mode-color" style="background: #7ec8e3"></div>
+                                <div class="mode-info">
+                                    <div class="mode-name">高负载运行</div>
+                                    <div class="mode-metrics">
+                                        <span class="mode-percentage">35%</span>
+                                        <span class="mode-hours">252小时</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mode-stat-item">
+                                <div class="mode-color" style="background: #a8d8f0"></div>
+                                <div class="mode-info">
+                                    <div class="mode-name">正常运行</div>
+                                    <div class="mode-metrics">
+                                        <span class="mode-percentage">50%</span>
+                                        <span class="mode-hours">360小时</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mode-stat-item">
+                                <div class="mode-color" style="background: #5fb894"></div>
+                                <div class="mode-info">
+                                    <div class="mode-name">低负载运行</div>
+                                    <div class="mode-metrics">
+                                        <span class="mode-percentage">12%</span>
+                                        <span class="mode-hours">86小时</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mode-stat-item">
+                                <div class="mode-color" style="background: #e8a86d"></div>
+                                <div class="mode-info">
+                                    <div class="mode-name">待机</div>
+                                    <div class="mode-metrics">
+                                        <span class="mode-percentage">3%</span>
+                                        <span class="mode-hours">22小时</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI洞察 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none"
+                                style="width: 20px; height: 20px; display: inline-block; margin-right: 8px;">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" />
+                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            智能洞察与建议
+                        </h3>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-card excellent">
+                            <div class="insight-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                    <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="insight-content">
+                                <h4>运行状态优秀</h4>
+                                <p>过去30天内，设备整体运行平稳，各项参数均在正常范围内，未发现异常波动。</p>
+                            </div>
+                        </div>
+                        <div class="insight-card warning">
+                            <div class="insight-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 20h20L12 2z" stroke="currentColor" stroke-width="2" />
+                                    <path d="M12 10v4M12 18h.01" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="insight-content">
+                                <h4>温度趋势预警</h4>
+                                <p>检测到温度有缓慢上升趋势，建议检查冷却系统并清理通风口，预防过热风险。</p>
+                            </div>
+                        </div>
+                        <div class="insight-card info">
+                            <div class="insight-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="insight-content">
+                                <h4>能效优化建议</h4>
+                                <p>在低负载时段，适当降低转速可节省约8%的能耗，建议启用智能节能模式。</p>
+                            </div>
+                        </div>
+                        <div class="insight-card info">
+                            <div class="insight-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="insight-content">
+                                <h4>定期维护提醒</h4>
+                                <p>设备已运行2847小时，建议在未来2周内安排一次全面维护检查。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="analytics.js"></script>
+</body>
+
+</html>

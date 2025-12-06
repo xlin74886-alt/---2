@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Fan Bearing Intelligent Monitoring System"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Fan Bearing Intelligent Monitoring"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Fan Bearing Monitor"
+    }
+  ]
+}

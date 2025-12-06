@@ -1,0 +1,609 @@
+/* ============ 告警中心页面样式 ============ */
+/* 针对800x1280横屏分辨率优化 */
+
+/* 告警布局 */
+.alerts-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    padding: 10px 15px;
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-full {
+    grid-column: 1 / -1;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.card-title h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 告警筛选器 */
+.alert-filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 12px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-chip.active {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.chip-count {
+    padding: 1px 5px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 9px;
+}
+
+.filter-chip.active .chip-count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 规则列表 */
+.rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.rule-card {
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: white;
+    transition: all 0.2s;
+}
+
+.rule-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.rule-card.enabled {
+    border-left: 3px solid var(--status-ok);
+}
+
+.rule-card.disabled {
+    border-left: 3px solid #ccc;
+    opacity: 0.6;
+}
+
+.rule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.rule-title-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.rule-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--brand-primary);
+    flex-shrink: 0;
+}
+
+.rule-title-group h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.rule-desc {
+    font-size: 10px;
+    color: #888;
+}
+
+.rule-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 开关按钮 */
+.toggle-switch-sm {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.toggle-switch-sm input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 22px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.toggle-switch-sm input:checked + .toggle-slider {
+    background-color: var(--status-ok);
+}
+
+.toggle-switch-sm input:checked + .toggle-slider:before {
+    transform: translateX(16px);
+}
+
+.btn-icon-sm {
+    padding: 4px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon-sm:hover {
+    background: #f0f0f0;
+}
+
+.btn-icon-sm svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 规则条件 */
+.rule-conditions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.condition-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.condition-label {
+    font-size: 9px;
+    color: #888;
+}
+
+.condition-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+}
+
+.condition-value.danger {
+    color: var(--status-err);
+}
+
+.badge-level {
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.badge-level.high {
+    background: rgba(209, 52, 56, 0.2);
+    color: var(--status-err);
+}
+
+.badge-level.medium {
+    background: rgba(255, 185, 0, 0.2);
+    color: var(--status-warn);
+}
+
+.badge-level.low {
+    background: rgba(16, 124, 16, 0.2);
+    color: var(--status-ok);
+}
+
+.rule-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #888;
+}
+
+/* 通知设置 */
+.notification-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.setting-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.setting-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--brand-primary);
+}
+
+.setting-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+}
+
+.setting-desc {
+    font-size: 9px;
+    color: #888;
+}
+
+/* 联系人列表 */
+.notification-contacts {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.contacts-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.contact-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+}
+
+.contact-email {
+    font-size: 9px;
+    color: #888;
+}
+
+.btn-icon-xs {
+    padding: 3px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.2s;
+}
+
+.btn-icon-xs:hover {
+    color: var(--status-err);
+}
+
+.btn-icon-xs svg {
+    width: 12px;
+    height: 12px;
+}
+
+.btn-add-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px;
+    border: 1px dashed #ddd;
+    background: transparent;
+    border-radius: 4px;
+    font-size: 10px;
+    color: var(--brand-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add-contact:hover {
+    background: rgba(0, 120, 212, 0.05);
+    border-color: var(--brand-primary);
+}
+
+.btn-add-contact svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 告警统计 */
+.alert-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.alert-stat-card {
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.alert-stat-card.high {
+    background: rgba(209, 52, 56, 0.1);
+    border: 1px solid rgba(209, 52, 56, 0.3);
+}
+
+.alert-stat-card.medium {
+    background: rgba(255, 185, 0, 0.1);
+    border: 1px solid rgba(255, 185, 0, 0.3);
+}
+
+.alert-stat-card.low {
+    background: rgba(16, 124, 16, 0.1);
+    border: 1px solid rgba(16, 124, 16, 0.3);
+}
+
+.alert-stat-card .stat-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.alert-stat-card .stat-label {
+    font-size: 10px;
+    color: #666;
+}
+
+/* 侧边栏底部 */
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #888;
+}
+
+/* 面包屑导航 */
+.separator {
+    margin: 0 8px;
+    color: #ccc;
+}
+
+.current {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+/* 顶部操作区 */
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-icon-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon-action:hover {
+    background: #005a9e;
+}
+
+.btn-icon-action svg {
+    width: 14px;
+    height: 14px;
+}
+
+.time-display {
+    font-size: 11px;
+    color: #666;
+    font-weight: 500;
+}
+
+.filter-select-sm {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 10px;
+    background: white;
+    cursor: pointer;
+}
+
+/* 图表画布优化 */
+#alertTrendChart {
+    max-height: 180px;
+    width: 100%;
+}
+
+/* 针对800x1280横屏分辨率的特殊优化 */
+@media (max-width: 1280px) and (max-height: 800px) {
+    .alerts-layout {
+        padding: 8px 12px;
+        gap: 10px;
+    }
+    
+    .glass-card {
+        padding: 10px;
+    }
+    
+    .card-title {
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+    }
+    
+    .card-title h3 {
+        font-size: 12px;
+    }
+    
+    .rules-list {
+        gap: 8px;
+    }
+    
+    .rule-card {
+        padding: 8px;
+    }
+    
+    .rule-title-group h4 {
+        font-size: 11px;
+    }
+    
+    .rule-desc {
+        font-size: 9px;
+    }
+    
+    .rule-conditions {
+        padding: 6px;
+        gap: 8px;
+    }
+    
+    #alertTrendChart {
+        max-height: 150px;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+    .alerts-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .alert-stats {
+        grid-template-columns: 1fr;
+    }
+}

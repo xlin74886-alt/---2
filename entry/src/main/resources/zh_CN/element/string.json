@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "风机轴承智能监控系统"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "风机轴承智能监控应用"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "风机轴承智能监控"
+    }
+  ]
+}

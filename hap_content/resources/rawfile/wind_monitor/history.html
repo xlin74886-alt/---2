@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史记录 - 风机智能监控系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                <div class="logo-text">
+                    <h2>WindMonitor</h2>
+                    <span style="font-size:10px; color:#888; display:block; font-weight:400;">TWIN ENGINE v3.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    全景监控 (Overview)
+                </a>
+                <a href="history.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    历史趋势 (History)
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                    效能分析 (Analytics)
+                </a>
+                <a href="ai.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="7.5 4.21 12 6.81 16.5 4.21" />
+                        <polyline points="7.5 19.79 7.5 14.6 3 12" />
+                        <polyline points="21 12 16.5 14.6 16.5 19.79" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    AI分析 (AI)
+                </a>
+                <a href="blade-inspection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    叶片检测 (Inspection)
+                </a>
+                <a href="alerts.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    告警中心 (Alerts)
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    系统设置 (Settings)
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部状态栏 -->
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <span>监控中心</span>
+                    <span class="separator">/</span>
+                    <span class="current">历史记录</span>
+                </div>
+                <div class="top-actions">
+                    <div class="time-display" id="currentTime"></div>
+                </div>
+            </header>
+
+            <!-- 查询筛选区 -->
+            <div class="glass-card filter-section">
+                <div class="card-title">
+                    <h3>数据查询</h3>
+                </div>
+                <div class="filter-grid">
+                    <div class="filter-item">
+                        <label class="filter-label">时间范围</label>
+                        <select class="filter-select" id="timeRange">
+                            <option value="1h">最近1小时</option>
+                            <option value="6h">最近6小时</option>
+                            <option value="24h" selected>最近24小时</option>
+                            <option value="7d">最近7天</option>
+                            <option value="30d">最近30天</option>
+                            <option value="custom">自定义</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">开始时间</label>
+                        <input type="datetime-local" class="filter-input" id="startTime">
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">结束时间</label>
+                        <input type="datetime-local" class="filter-input" id="endTime">
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">数据类型</label>
+                        <select class="filter-select" id="dataType">
+                            <option value="all">全部数据</option>
+                            <option value="bearingTemp">轴承温度</option>
+                            <option value="gearboxTemp">齿轮箱油温</option>
+                            <option value="gearboxVib">齿轮箱振动</option>
+                            <option value="bearingDisp">轴承位移</option>
+                            <option value="power">有功功率</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label" style="opacity: 0;">操作</label>
+                        <div class="filter-actions">
+                            <button class="btn-primary" id="queryBtn">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                                    <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                                查询
+                            </button>
+                            <button class="btn-secondary" id="resetBtn">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" />
+                                    <path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M3 21v-5h5"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                重置
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 历史数据展示 -->
+            <div class="history-grid">
+                <!-- 历史曲线图 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>历史趋势</h3>
+                        <div class="chart-controls">
+                            <button class="chart-toggle active" data-chart="bearingTemp">轴承温度</button>
+                            <button class="chart-toggle active" data-chart="gearboxVib">齿轮箱振动</button>
+                            <button class="chart-toggle active" data-chart="power">有功功率</button>
+                            <button class="chart-toggle" data-chart="bearingDisp">轴承位移</button>
+                        </div>
+                    </div>
+                    <canvas id="historyChart"></canvas>
+                </div>
+
+                <!-- 数据统计卡片 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>轴承温度统计</h3>
+                    </div>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">平均值</div>
+                            <div class="stat-number">50.2°C</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">最大值</div>
+                            <div class="stat-number">55.1°C</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">最小值</div>
+                            <div class="stat-number">45.8°C</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">标准差</div>
+                            <div class="stat-number">2.1°C</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>齿轮箱振动统计</h3>
+                    </div>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">平均值</div>
+                            <div class="stat-number">2.52mm/s</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">最大值</div>
+                            <div class="stat-number">2.95mm/s</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">最小值</div>
+                            <div class="stat-number">2.10mm/s</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">标准差</div>
+                            <div class="stat-number">0.15mm/s</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>有功功率统计</h3>
+                    </div>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">平均值</div>
+                            <div class="stat-number">1945kW</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">最大值</div>
+                            <div class="stat-number">1998kW</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">最小值</div>
+                            <div class="stat-number">1880kW</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">标准差</div>
+                            <div class="stat-number">35kW</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据表格 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>详细数据</h3>
+                        <button class="btn-icon" id="exportBtn">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            导出CSV
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>轴承温度(°C)</th>
+                                    <th>齿轮箱油温(°C)</th>
+                                    <th>齿轮箱振动(mm/s)</th>
+                                    <th>轴承位移(μm)</th>
+                                    <th>有功功率(kW)</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody">
+                                <!-- 数据行将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <button class="page-btn" id="prevPage">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            上一页
+                        </button>
+                        <div class="page-info">
+                            <span id="pageInfo">第 1 页 / 共 10 页</span>
+                        </div>
+                        <button class="page-btn" id="nextPage">
+                            下一页
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="history.js"></script>
+</body>
+
+</html>
