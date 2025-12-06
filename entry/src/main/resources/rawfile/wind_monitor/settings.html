@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>系统设置 - 风机智能监控系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                <div class="logo-text">
+                    <h2>WindMonitor</h2>
+                    <span style="font-size:10px; color:#888; display:block; font-weight:400;">TWIN ENGINE v3.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    全景监控 (Overview)
+                </a>
+                <a href="history.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    历史趋势 (History)
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                    效能分析 (Analytics)
+                </a>
+                <a href="ai.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="7.5 4.21 12 6.81 16.5 4.21" />
+                        <polyline points="7.5 19.79 7.5 14.6 3 12" />
+                        <polyline points="21 12 16.5 14.6 16.5 19.79" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    结冰预警分析 (Ice Alert)
+                </a>
+                <a href="gear-fault.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"/>
+                    </svg>
+                    齿轮故障预警 (Gear Fault)
+                </a>
+                <a href="blade-inspection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    叶片检测 (Inspection)
+                </a>
+                <a href="bird-protection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2c-2 0-4 2-6 6s-3 6-3 8 2 4 4 4h10c2 0 4-2 4-4s-1-4-3-8-4-6-6-6z" />
+                        <path d="M12 18v2" />
+                        <circle cx="12" cy="9" r="1" fill="currentColor"/>
+                    </svg>
+                    鸟类保护 (Bird Protection)
+                </a>
+                <a href="alerts.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    告警中心 (Alerts)
+                </a>
+                <a href="ai-assistant.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+                        <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
+                        <path d="M8 15c.5 1 1.5 2 4 2s3.5-1 4-2"/>
+                    </svg>
+                    AI助手 (AI Assistant)
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    系统设置 (Settings)
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部状态栏 -->
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <span>监控中心</span>
+                    <span class="separator">/</span>
+                    <span class="current">系统设置</span>
+                </div>
+                <div class="top-actions">
+                    <button class="btn-icon-action" id="saveBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+                                stroke="currentColor" stroke-width="2" />
+                            <path d="M17 21v-8H7v8M7 3v5h8" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        保存设置
+                    </button>
+                    <div class="time-display" id="currentTime"></div>
+                </div>
+            </header>
+
+            <div class="settings-layout">
+                <!-- 设备信息 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>设备信息</h3>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <label class="setting-label">设备名称</label>
+                            <input type="text" class="setting-input" value="1号风机" placeholder="输入设备名称">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">设备编号</label>
+                            <input type="text" class="setting-input" value="WM-FAN-001" placeholder="输入设备编号">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">安装位置</label>
+                            <input type="text" class="setting-input" value="生产车间A区" placeholder="输入安装位置">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">设备型号</label>
+                            <input type="text" class="setting-input" value="FAN-3000X" placeholder="输入设备型号">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">额定功率</label>
+                            <input type="text" class="setting-input" value="15 kW" placeholder="输入额定功率">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">投产日期</label>
+                            <input type="date" class="setting-input" value="2023-01-15">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 运行参数 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>运行参数设置</h3>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <label class="setting-label">目标转速 (RPM)</label>
+                            <input type="number" class="setting-input" value="1850" min="1500" max="2200">
+                            <span class="setting-hint">范围: 1500-2200</span>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">温度上限 (°C)</label>
+                            <input type="number" class="setting-input" value="85" min="60" max="100">
+                            <span class="setting-hint">超过此值将触发告警</span>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">振动阈值 (mm/s)</label>
+                            <input type="number" class="setting-input" value="4.5" min="0" max="10" step="0.1">
+                            <span class="setting-hint">超过此值将触发告警</span>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">负载上限 (%)</label>
+                            <input type="number" class="setting-input" value="95" min="80" max="100">
+                            <span class="setting-hint">建议不超过95%</span>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">启动延时 (秒)</label>
+                            <input type="number" class="setting-input" value="5" min="0" max="60">
+                            <span class="setting-hint">启动前的准备时间</span>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">停机延时 (秒)</label>
+                            <input type="number" class="setting-input" value="10" min="0" max="60">
+                            <span class="setting-hint">停机前的缓冲时间</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据采集设置 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>数据采集</h3>
+                    </div>
+                    <div class="setting-list">
+                        <div class="setting-item-row">
+                            <div class="setting-info">
+                                <div class="setting-label">数据采集频率</div>
+                                <div class="setting-desc">影响实时性和存储空间</div>
+                            </div>
+                            <select class="setting-select">
+                                <option value="1">1秒</option>
+                                <option value="2" selected>2秒</option>
+                                <option value="5">5秒</option>
+                                <option value="10">10秒</option>
+                            </select>
+                        </div>
+                        <div class="setting-item-row">
+                            <div class="setting-info">
+                                <div class="setting-label">数据保留时间</div>
+                                <div class="setting-desc">历史数据存储时长</div>
+                            </div>
+                            <select class="setting-select">
+                                <option value="7">7天</option>
+                                <option value="30" selected>30天</option>
+                                <option value="90">90天</option>
+                                <option value="180">180天</option>
+                            </select>
+                        </div>
+                        <div class="setting-item-row">
+                            <div class="setting-info">
+                                <div class="setting-label">自动备份</div>
+                                <div class="setting-desc">定期备份数据到云端</div>
+                            </div>
+                            <label class="toggle-switch-sm">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item-row">
+                            <div class="setting-info">
+                                <div class="setting-label">数据压缩</div>
+                                <div class="setting-desc">压缩历史数据以节省空间</div>
+                            </div>
+                            <label class="toggle-switch-sm">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 网络设置 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>网络设置</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="setting-group">
+                            <label class="setting-label">服务器地址</label>
+                            <input type="text" class="setting-input" value="192.168.1.100" placeholder="IP地址或域名">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">端口号</label>
+                            <input type="number" class="setting-input" value="8080" min="1" max="65535">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">连接协议</label>
+                            <select class="setting-select">
+                                <option value="http">HTTP</option>
+                                <option value="https" selected>HTTPS</option>
+                                <option value="mqtt">MQTT</option>
+                                <option value="websocket">WebSocket</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-label">API密钥</label>
+                            <input type="password" class="setting-input" value="••••••••••••••••" placeholder="输入API密钥">
+                        </div>
+                        <button class="btn-test-connection">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                            测试连接
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 维护计划 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>维护计划</h3>
+                    </div>
+                    <div class="maintenance-list">
+                        <div class="maintenance-item upcoming">
+                            <div class="maintenance-date">
+                                <div class="date-day">15</div>
+                                <div class="date-month">11月</div>
+                            </div>
+                            <div class="maintenance-info">
+                                <div class="maintenance-title">季度维护</div>
+                                <div class="maintenance-desc">全面检查、润滑、清洁</div>
+                                <div class="maintenance-status">5天后</div>
+                            </div>
+                            <button class="btn-icon-sm">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="maintenance-item completed">
+                            <div class="maintenance-date">
+                                <div class="date-day">05</div>
+                                <div class="date-month">11月</div>
+                            </div>
+                            <div class="maintenance-info">
+                                <div class="maintenance-title">月度检查</div>
+                                <div class="maintenance-desc">常规检查、参数调整</div>
+                                <div class="maintenance-status">已完成</div>
+                            </div>
+                            <button class="btn-icon-sm">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                    <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn-add-plan">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                            <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        新增维护计划
+                    </button>
+                </div>
+
+                <!-- 系统信息 -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <h3>系统信息</h3>
+                    </div>
+                    <div class="system-info">
+                        <div class="info-row">
+                            <span class="info-label">系统版本</span>
+                            <span class="info-value">v2.1.4</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">固件版本</span>
+                            <span class="info-value">v1.8.2</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">边缘节点ID</span>
+                            <span class="info-value">NODE-A1-001</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">运行时间</span>
+                            <span class="info-value">125天 14小时</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">存储使用</span>
+                            <span class="info-value">
+                                <div class="storage-bar">
+                                    <div class="storage-fill" style="width: 35%"></div>
+                                </div>
+                                35% (3.5GB / 10GB)
+                            </span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">CPU使用率</span>
+                            <span class="info-value">
+                                <div class="storage-bar">
+                                    <div class="storage-fill" style="width: 18%"></div>
+                                </div>
+                                18%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="system-actions">
+                        <button class="btn-secondary">检查更新</button>
+                        <button class="btn-secondary">清理缓存</button>
+                        <button class="btn-danger">重启系统</button>
+                    </div>
+                </div>
+
+                <!-- 高级设置 -->
+                <div class="glass-card card-full">
+                    <div class="card-title">
+                        <h3>高级设置</h3>
+                        <span class="warning-badge">谨慎操作</span>
+                    </div>
+                    <div class="advanced-settings">
+                        <div class="setting-item-row">
+                            <div class="setting-info">
+                                <div class="setting-label">调试模式</div>
+                                <div class="setting-desc">启用详细日志记录</div>
+                            </div>
+                            <label class="toggle-switch-sm">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item-row">
+                            <div class="setting-info">
+                                <div class="setting-label">实验性功能</div>
+                                <div class="setting-desc">启用测试中的新功能</div>
+                            </div>
+                            <label class="toggle-switch-sm">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item-row">
+                            <div class="setting-info">
+                                <div class="setting-label">远程控制</div>
+                                <div class="setting-desc">允许远程控制设备</div>
+                            </div>
+                            <label class="toggle-switch-sm">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="danger-zone">
+                            <h4>危险操作</h4>
+                            <button class="btn-danger-outline">恢复出厂设置</button>
+                            <button class="btn-danger-outline">清除所有数据</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 全局配置 -->
+    <script src="config.js"></script>
+    <script src="settings.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,715 @@
+/* ============ 叶片检测页面样式 ============ */
+/* 针对800x1280横屏分辨率优化 */
+
+/* 检测布局 */
+.inspection-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    padding: 10px 15px;
+    height: calc(100vh - 60px);
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.card-title h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 上传区域 */
+.upload-section {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.upload-area {
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    background: #f8f9fa;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+    -webkit-tap-highlight-color: rgba(0, 120, 212, 0.2);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.upload-area:hover {
+    border-color: var(--brand-primary);
+    background: rgba(0, 120, 212, 0.05);
+}
+
+.upload-area.dragover {
+    border-color: var(--brand-primary);
+    background: rgba(0, 120, 212, 0.1);
+}
+
+.upload-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--brand-primary);
+    margin-bottom: 10px;
+}
+
+.upload-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.upload-hint {
+    font-size: 10px;
+    color: #888;
+}
+
+.upload-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-upload, .btn-detect {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.btn-upload {
+    background: white;
+    color: var(--brand-primary);
+    border: 1px solid var(--brand-primary);
+}
+
+.btn-upload:hover {
+    background: var(--brand-primary);
+    color: white;
+}
+
+.btn-detect {
+    background: var(--brand-primary);
+    color: white;
+}
+
+.btn-detect:hover:not(:disabled) {
+    background: #005a9e;
+}
+
+.btn-detect:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-upload svg, .btn-detect svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 状态徽章 */
+.status-badge {
+    padding: 3px 8px;
+    background: rgba(16, 124, 16, 0.2);
+    color: var(--status-ok);
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* 检测统计 */
+.stats-section {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon.safe {
+    background: rgba(16, 124, 16, 0.1);
+    color: var(--status-ok);
+}
+
+.stat-icon.warning {
+    background: rgba(255, 185, 0, 0.1);
+    color: var(--status-warn);
+}
+
+.stat-icon.danger {
+    background: rgba(209, 52, 56, 0.1);
+    color: var(--status-err);
+}
+
+.stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* 图片预览 */
+.preview-section {
+    grid-column: 2;
+    grid-row: 1 / 4;
+}
+
+.preview-tools {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-tool {
+    padding: 4px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-tool:hover {
+    background: #f0f0f0;
+    border-color: var(--brand-primary);
+}
+
+.btn-tool svg {
+    width: 14px;
+    height: 14px;
+    color: #666;
+}
+
+.image-container {
+    flex: 1;
+    position: relative;
+    background: #f8f9fa;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state {
+    text-align: center;
+    color: #999;
+}
+
+.empty-state svg {
+    width: 60px;
+    height: 60px;
+    color: #ddd;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 12px;
+    color: #888;
+}
+
+#imageCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* 缺陷列表 */
+.defects-section {
+    grid-column: 3;
+    grid-row: 1 / 2;
+}
+
+.defect-count {
+    padding: 3px 8px;
+    background: rgba(0, 120, 212, 0.1);
+    color: var(--brand-primary);
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.defects-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.defect-item {
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.defect-item:hover {
+    background: #e9ecef;
+}
+
+.defect-item.minor {
+    border-color: var(--status-warn);
+}
+
+.defect-item.severe {
+    border-color: var(--status-err);
+}
+
+.defect-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.defect-type {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+}
+
+.defect-severity {
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.defect-severity.minor {
+    background: rgba(255, 185, 0, 0.2);
+    color: var(--status-warn);
+}
+
+.defect-severity.severe {
+    background: rgba(209, 52, 56, 0.2);
+    color: var(--status-err);
+}
+
+.defect-location {
+    font-size: 9px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.defect-confidence {
+    font-size: 9px;
+    color: #888;
+}
+
+.confidence-bar {
+    display: inline-block;
+    width: 40px;
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: var(--brand-primary);
+    border-radius: 2px;
+}
+
+/* 检测历史 */
+.history-section {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.btn-clear {
+    padding: 3px 8px;
+    background: transparent;
+    color: var(--status-err);
+    border: 1px solid var(--status-err);
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-clear:hover {
+    background: var(--status-err);
+    color: white;
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.history-item {
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.history-item:hover {
+    background: #e9ecef;
+}
+
+.history-time {
+    font-size: 10px;
+    color: #888;
+    margin-bottom: 2px;
+}
+
+.history-filename {
+    font-size: 9px;
+    color: var(--brand-primary);
+    margin-bottom: 4px;
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-result {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.history-defects {
+    font-size: 9px;
+    color: #666;
+}
+
+/* AI 建议 */
+.suggestions-section {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+.ai-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: linear-gradient(135deg, rgba(0, 120, 212, 0.2), rgba(138, 43, 226, 0.2));
+    color: var(--brand-primary);
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.ai-badge svg {
+    width: 12px;
+    height: 12px;
+}
+
+.suggestions-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    border-left: 3px solid var(--brand-primary);
+}
+
+.suggestion-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.suggestion-desc {
+    font-size: 9px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.suggestion-priority {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 8px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.suggestion-priority.high {
+    background: rgba(209, 52, 56, 0.2);
+    color: var(--status-err);
+}
+
+.suggestion-priority.medium {
+    background: rgba(255, 185, 0, 0.2);
+    color: var(--status-warn);
+}
+
+.suggestion-priority.low {
+    background: rgba(16, 124, 16, 0.2);
+    color: var(--status-ok);
+}
+
+/* 空状态 */
+.empty-state-small {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+}
+
+.empty-state-small svg {
+    width: 40px;
+    height: 40px;
+    color: #ddd;
+    margin-bottom: 8px;
+}
+
+.empty-state-small p {
+    font-size: 10px;
+    color: #888;
+}
+
+/* 顶部操作区 */
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-icon-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon-action:hover {
+    background: #005a9e;
+}
+
+.btn-icon-action svg {
+    width: 14px;
+    height: 14px;
+}
+
+.time-display {
+    font-size: 11px;
+    color: #666;
+    font-weight: 500;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+}
+
+.separator {
+    margin: 0 8px;
+    color: #ccc;
+}
+
+.current {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+/* 滚动条样式 */
+.defects-list::-webkit-scrollbar,
+.history-list::-webkit-scrollbar,
+.suggestions-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.defects-list::-webkit-scrollbar-track,
+.history-list::-webkit-scrollbar-track,
+.suggestions-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.defects-list::-webkit-scrollbar-thumb,
+.history-list::-webkit-scrollbar-thumb,
+.suggestions-content::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 2px;
+}
+
+.defects-list::-webkit-scrollbar-thumb:hover,
+.history-list::-webkit-scrollbar-thumb:hover,
+.suggestions-content::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* 针对800x1280横屏分辨率的特殊优化 */
+@media (max-width: 1280px) and (max-height: 800px) {
+    .inspection-layout {
+        padding: 8px 12px;
+        gap: 10px;
+    }
+    
+    .glass-card {
+        padding: 10px;
+    }
+    
+    .card-title {
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+    }
+    
+    .card-title h3 {
+        font-size: 12px;
+    }
+    
+    .upload-area {
+        padding: 15px;
+    }
+    
+    .upload-icon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .stat-icon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .stat-value {
+        font-size: 18px;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+    .inspection-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto auto auto;
+        height: auto;
+    }
+    
+    .upload-section {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    
+    .stats-section {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    
+    .preview-section {
+        grid-column: 1;
+        grid-row: 3;
+        min-height: 400px;
+    }
+    
+    .defects-section {
+        grid-column: 1;
+        grid-row: 4;
+    }
+    
+    .history-section {
+        grid-column: 1;
+        grid-row: 5;
+    }
+    
+    .suggestions-section {
+        grid-column: 1;
+        grid-row: 6;
+    }
+}

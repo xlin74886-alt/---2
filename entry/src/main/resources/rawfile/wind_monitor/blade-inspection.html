@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>叶片检测 - 风机智能监控系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="blade-inspection.css">
+    
+    <!-- ONNX Runtime Web -->
+    <script src="ort.min.js"></script>
+    <script>
+        // 检查 ONNX Runtime Web 是否加载成功
+        if (typeof ort !== 'undefined') {
+            console.log('✅ ONNX Runtime Web 加载成功');
+            console.log('📊 版本:', ort.env.versions);
+            
+            // 配置环境
+            ort.env.wasm.numThreads = 1;
+            ort.env.wasm.simd = false;
+            console.log('⚙️  ONNX Runtime 配置完成');
+        } else {
+            console.error('❌ ONNX Runtime Web 加载失败');
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                <div class="logo-text">
+                    <h2>WindMonitor</h2>
+                    <span style="font-size:10px; color:#888; display:block; font-weight:400;">TWIN ENGINE v3.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    全景监控 (Overview)
+                </a>
+                <a href="history.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    历史趋势 (History)
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                    效能分析 (Analytics)
+                </a>
+                <a href="ai.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="7.5 4.21 12 6.81 16.5 4.21" />
+                        <polyline points="7.5 19.79 7.5 14.6 3 12" />
+                        <polyline points="21 12 16.5 14.6 16.5 19.79" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    结冰预警分析 (Ice Alert)
+                </a>
+                <a href="gear-fault.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"/>
+                    </svg>
+                    齿轮故障预警 (Gear Fault)
+                </a>
+                <a href="blade-inspection.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    叶片检测 (Inspection)
+                </a>
+                <a href="bird-protection.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2c-2 0-4 2-6 6s-3 6-3 8 2 4 4 4h10c2 0 4-2 4-4s-1-4-3-8-4-6-6-6z" />
+                        <path d="M12 18v2" />
+                        <circle cx="12" cy="9" r="1" fill="currentColor"/>
+                    </svg>
+                    鸟类保护 (Bird Protection)
+                </a>
+                <a href="alerts.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    告警中心 (Alerts)
+                </a>
+                <a href="ai-assistant.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+                        <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
+                        <path d="M8 15c.5 1 1.5 2 4 2s3.5-1 4-2"/>
+                    </svg>
+                    AI助手 (AI Assistant)
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    系统设置 (Settings)
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部状态栏 -->
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <span>监控中心</span>
+                    <span class="separator">/</span>
+                    <span class="current">叶片检测</span>
+                </div>
+                <div class="top-actions">
+                    <button type="button" class="btn-icon-action" id="exportBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        导出报告
+                    </button>
+                    <div class="time-display" id="currentTime"></div>
+                </div>
+            </header>
+
+            <div class="inspection-layout">
+                <!-- 上传区域 -->
+                <div class="glass-card upload-section">
+                    <div class="card-title">
+                        <h3>图片上传</h3>
+                        <span class="status-badge">就绪</span>
+                    </div>
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <p class="upload-text">点击或拖拽图片到此处上传</p>
+                        <p class="upload-hint">建议从 dayu800 文件夹选择图片</p>
+                        <p class="upload-hint">支持 JPG、PNG 格式，最大 10MB</p>
+                        <input type="file" id="fileInput" accept="image/*" multiple="false" hidden>
+                    </div>
+                    <div class="upload-actions">
+                        <button type="button" class="btn-upload" id="uploadBtn">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                                <polyline points="21 15 16 10 5 21" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            选择图片
+                        </button>
+                        <button type="button" class="btn-detect" id="detectBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            开始检测
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 检测结果统计 -->
+                <div class="glass-card stats-section">
+                    <div class="card-title">
+                        <h3>检测统计</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon safe">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2"/>
+                                    <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">正常区域</div>
+                                <div class="stat-value" id="normalCount">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">轻微缺陷</div>
+                                <div class="stat-value" id="minorCount">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon danger">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">严重缺陷</div>
+                                <div class="stat-value" id="severeCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片预览和标注 -->
+                <div class="glass-card preview-section">
+                    <div class="card-title">
+                        <h3>图片预览</h3>
+                        <div class="preview-tools">
+                            <button type="button" class="btn-tool" id="zoomIn" title="放大">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn-tool" id="zoomOut" title="缩小">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M21 21l-4.35-4.35M8 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn-tool" id="resetView" title="重置">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <polyline points="23 4 23 10 17 10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="image-container" id="imageContainer">
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                                <polyline points="21 15 16 10 5 21" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <p>暂无图片</p>
+                        </div>
+                        <canvas id="imageCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- 缺陷列表 -->
+                <div class="glass-card defects-section">
+                    <div class="card-title">
+                        <h3>缺陷详情</h3>
+                        <span class="defect-count" id="defectCount">0 个缺陷</span>
+                    </div>
+                    <div class="defects-list" id="defectsList">
+                        <div class="empty-state-small">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <p>暂无检测到缺陷</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 检测历史 -->
+                <div class="glass-card history-section">
+                    <div class="card-title">
+                        <h3>检测历史</h3>
+                        <button type="button" class="btn-clear" id="clearHistory">清空</button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state-small">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <p>暂无历史记录</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI 分析建议 -->
+                <div class="glass-card suggestions-section">
+                    <div class="card-title">
+                        <h3>AI 分析建议</h3>
+                        <span class="ai-badge">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            AI
+                        </span>
+                    </div>
+                    <div class="suggestions-content" id="suggestionsContent">
+                        <div class="empty-state-small">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="currentColor" stroke-width="2"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <p>完成检测后将生成AI建议</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- WASM AI 检测模块 (MobileNet SSD) -->
+    <script src="wasm-detector.js"></script>
+    <script>
+        // 检查 wasmDetector 是否创建成功
+        if (typeof window.wasmDetector !== 'undefined') {
+            console.log('✅ wasmDetector 实例创建成功');
+            
+            // 兼容性：创建别名
+            window.onnxDetector = window.wasmDetector;
+            console.log('✅ onnxDetector 别名已创建');
+        } else {
+            console.error('❌ wasmDetector 实例创建失败');
+        }
+    </script>
+    <!-- 全局配置 -->
+    <script src="config.js"></script>
+    <script src="blade-inspection.js"></script>
+</body>
+
+</html>

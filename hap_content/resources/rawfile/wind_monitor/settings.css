@@ -1,0 +1,574 @@
+/* ============ 系统设置页面样式 ============ */
+/* 针对800x1280横屏分辨率优化 */
+
+/* 设置布局 */
+.settings-layout {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 10px 15px;
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-full {
+    grid-column: 1 / -1;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.card-title h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 设置网格 */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.setting-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #555;
+}
+
+.setting-input, .setting-select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 11px;
+    background: white;
+    transition: border-color 0.2s;
+}
+
+.setting-input:focus, .setting-select:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+}
+
+.setting-hint {
+    font-size: 9px;
+    color: #888;
+}
+
+/* 设置列表 */
+.setting-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setting-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.setting-desc {
+    font-size: 9px;
+    color: #888;
+}
+
+/* 开关按钮 */
+.toggle-switch-sm {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.toggle-switch-sm input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 22px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.toggle-switch-sm input:checked + .toggle-slider {
+    background-color: var(--status-ok);
+}
+
+.toggle-switch-sm input:checked + .toggle-slider:before {
+    transform: translateX(16px);
+}
+
+/* 设置表单 */
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-test-connection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-test-connection:hover {
+    background: #005a9e;
+}
+
+.btn-test-connection svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 维护计划 */
+.maintenance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.maintenance-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    background: white;
+}
+
+.maintenance-item.upcoming {
+    background: rgba(0, 120, 212, 0.05);
+    border-color: var(--brand-primary);
+}
+
+.maintenance-item.completed {
+    background: rgba(16, 124, 16, 0.05);
+    border-color: var(--status-ok);
+}
+
+.maintenance-date {
+    text-align: center;
+    padding: 8px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.date-day {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+.date-month {
+    font-size: 9px;
+    color: #888;
+}
+
+.maintenance-info {
+    flex: 1;
+}
+
+.maintenance-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.maintenance-desc {
+    font-size: 9px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.maintenance-status {
+    font-size: 9px;
+    color: #888;
+}
+
+.btn-icon-sm {
+    padding: 4px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon-sm:hover {
+    background: #f0f0f0;
+}
+
+.btn-icon-sm svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-add-plan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px;
+    border: 1px dashed #ddd;
+    background: transparent;
+    border-radius: 4px;
+    font-size: 10px;
+    color: var(--brand-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add-plan:hover {
+    background: rgba(0, 120, 212, 0.05);
+    border-color: var(--brand-primary);
+}
+
+.btn-add-plan svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 系统信息 */
+.system-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-label {
+    font-size: 10px;
+    color: #666;
+}
+
+.info-value {
+    font-size: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+.storage-bar {
+    width: 80px;
+    height: 5px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.storage-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--status-ok), var(--brand-primary));
+    border-radius: 3px;
+}
+
+.system-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-secondary {
+    padding: 5px 10px;
+    background: white;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+.btn-danger {
+    padding: 5px 10px;
+    background: var(--status-err);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-danger:hover {
+    background: #a52a2d;
+}
+
+/* 高级设置 */
+.advanced-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.warning-badge {
+    padding: 3px 8px;
+    background: rgba(255, 185, 0, 0.2);
+    color: var(--status-warn);
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.danger-zone {
+    margin-top: 12px;
+    padding: 10px;
+    background: rgba(209, 52, 56, 0.05);
+    border: 1px solid rgba(209, 52, 56, 0.2);
+    border-radius: 6px;
+}
+
+.danger-zone h4 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--status-err);
+    margin-bottom: 8px;
+}
+
+.btn-danger-outline {
+    padding: 5px 10px;
+    background: transparent;
+    color: var(--status-err);
+    border: 1px solid var(--status-err);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-right: 6px;
+}
+
+.btn-danger-outline:hover {
+    background: var(--status-err);
+    color: white;
+}
+
+/* 侧边栏底部 */
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #888;
+}
+
+/* 面包屑导航 */
+.separator {
+    margin: 0 8px;
+    color: #ccc;
+}
+
+.current {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+/* 顶部操作区 */
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-icon-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon-action:hover {
+    background: #005a9e;
+}
+
+.btn-icon-action svg {
+    width: 14px;
+    height: 14px;
+}
+
+.time-display {
+    font-size: 11px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* 针对800x1280横屏分辨率的特殊优化 */
+@media (max-width: 1280px) and (max-height: 800px) {
+    .settings-layout {
+        padding: 8px 12px;
+        gap: 10px;
+    }
+    
+    .glass-card {
+        padding: 10px;
+    }
+    
+    .card-title {
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+    }
+    
+    .card-title h3 {
+        font-size: 12px;
+    }
+    
+    .settings-grid {
+        gap: 8px;
+    }
+    
+    .setting-label {
+        font-size: 9px;
+    }
+    
+    .setting-input, .setting-select {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+    
+    .maintenance-list {
+        gap: 6px;
+    }
+    
+    .maintenance-item {
+        padding: 8px;
+    }
+    
+    .date-day {
+        font-size: 16px;
+    }
+    
+    .system-info {
+        gap: 6px;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+}

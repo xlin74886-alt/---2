@@ -1,0 +1,8 @@
+# 忽略C++第三方库目录
+entry/src/main/cpp/libs/
+# 忽略构建输出
+build/
+.cxx/
+# 忽略IDE配置
+.idea/
+.hvigor/

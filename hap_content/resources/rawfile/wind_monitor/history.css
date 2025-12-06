@@ -1,0 +1,492 @@
+/* ============ 历史记录页面样式 ============ */
+/* 针对800x1280横屏分辨率优化 */
+
+/* 筛选区域 */
+.filter-section {
+    margin: 10px 15px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    align-items: end;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #555;
+}
+
+.filter-select, .filter-input {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    background: white;
+    transition: border-color 0.2s;
+}
+
+.filter-select:focus, .filter-input:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+/* 历史数据网格 */
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 10px 15px;
+}
+
+.card-full {
+    grid-column: 1 / -1;
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.card-title h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 图表控制按钮 */
+.chart-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.chart-toggle {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chart-toggle.active {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.chart-toggle:hover {
+    border-color: var(--brand-primary);
+}
+
+/* 统计卡片 */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.stat-box {
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.stat-number {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+/* 数据表格 */
+.table-container {
+    overflow-x: auto;
+    margin-top: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.data-table thead {
+    background: #f8f9fa;
+}
+
+.data-table th {
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 2px solid #e1e6eb;
+    position: sticky;
+    top: 0;
+    background: #f8f9fa;
+    z-index: 1;
+}
+
+.data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.page-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.page-btn:hover {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.page-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.page-info {
+    font-size: 11px;
+    color: #666;
+}
+
+/* 事件时间线 */
+.event-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.event-item {
+    position: relative;
+    padding-left: 32px;
+    padding: 16px;
+    padding-left: 48px;
+    border-left: 3px solid #ddd;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.event-item.warning {
+    border-left-color: var(--status-warn);
+    background: rgba(255, 185, 0, 0.05);
+}
+
+.event-item.info {
+    border-left-color: var(--brand-primary);
+    background: rgba(0, 120, 212, 0.05);
+}
+
+.event-item.success {
+    border-left-color: var(--status-ok);
+    background: rgba(16, 124, 16, 0.05);
+}
+
+.event-marker {
+    position: absolute;
+    left: -8px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+    border: 3px solid white;
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.event-title {
+    font-weight: 600;
+    color: #333;
+}
+
+.event-time {
+    font-size: 12px;
+    color: #888;
+}
+
+.event-desc {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.event-tags {
+    display: flex;
+    gap: 8px;
+}
+
+.tag {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #e0e0e0;
+    color: #666;
+}
+
+.tag.warning {
+    background: rgba(255, 185, 0, 0.2);
+    color: var(--status-warn);
+}
+
+.tag.info {
+    background: rgba(0, 120, 212, 0.2);
+    color: var(--brand-primary);
+}
+
+.tag.success {
+    background: rgba(16, 124, 16, 0.2);
+    color: var(--status-ok);
+}
+
+/* 按钮样式 */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: #005a9e;
+}
+
+.btn-primary svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-secondary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    background: white;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+.btn-secondary svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-icon {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: white;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.btn-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 侧边栏底部 */
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #888;
+}
+
+/* 面包屑导航 */
+.separator {
+    margin: 0 8px;
+    color: #ccc;
+}
+
+.current {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+/* 顶部操作区 */
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.time-display {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* 徽章计数 */
+.badge-count {
+    padding: 4px 10px;
+    background: var(--status-err);
+    color: white;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 图表画布优化 */
+#historyChart {
+    max-height: 280px;
+    width: 100%;
+}
+
+/* 针对800x1280横屏分辨率的特殊优化 */
+@media (max-width: 1280px) and (max-height: 800px) {
+    .filter-section {
+        margin: 8px 12px;
+    }
+    
+    .glass-card {
+        padding: 10px;
+    }
+    
+    .history-grid {
+        padding: 8px 12px;
+        gap: 10px;
+    }
+    
+    .card-title h3 {
+        font-size: 12px;
+    }
+    
+    #historyChart {
+        max-height: 240px;
+    }
+    
+    .table-container {
+        max-height: 200px;
+    }
+}

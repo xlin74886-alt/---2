@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "风机轴承智能监控"
+    },
+    {
+      "name": "permission_reason_media",
+      "value": "用于读取和保存叶片检测图片"
+    }
+  ]
+}
