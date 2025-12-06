@@ -104,11 +104,11 @@
 **NCNN边缘方案优势**  
 为保证检测的**精准性、快速响应和本地推理**，我们将YOLOv8模型转换为NCNN格式部署在Dayu800：
 
-<img src="./t/Dayu800_CrossCompile_Flow.png" alt="Dayu800交叉编译流程" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/e506d578f1cf2ffe.png" alt="Dayu800交叉编译流程" width="800">
 
 
 
-<img src="./t/Dayu800_Deployment_Architecture.png" alt="Dayu800部署架构" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/099f149f32ba3dfe.png" alt="Dayu800部署架构" width="800">
 
 #### 3.1.2 叶片缺陷检测的工业意义
 
@@ -151,7 +151,7 @@
 **边缘AI解决方案**  
 基于NCNN的飞鸟实时检测系统实现毫秒级响应：
 
-<img src="./t/birdFlow.png" alt="鸟类检测流程" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/1c9604815696051a.png" alt="鸟类检测流程" width="800">
 
 **系统价值**  
 ✅ **生态保护**  
@@ -218,7 +218,7 @@ Dayu800不仅AI推理性能优秀，GPU渲染能力同样出色：
 **XGBoost转决策树方案**  
 我们独创性地将1200棵XGBoost树转换为纯JavaScript实现：
 
-<img src="./t/XGBoost_Conversion_Flow.png" alt="XGBoost转换流程" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/7d30f5cbd8aad7b2.png" alt="XGBoost转换流程" width="800">
 
 #### 3.2.2 XGBoost轻量化部署的技术优势
 
@@ -335,7 +335,7 @@ Dayu800不仅AI推理性能优秀，GPU渲染能力同样出色：
 
 **Dayu800渲染能力验证**  
 
-<img src="./t/Dayu800_GPU_Performance.png" alt="Dayu800 GPU性能" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/7692956f0c110115.png" alt="Dayu800 GPU性能" width="800">
 
 **Three.js优化策略**  
 为充分发挥Dayu800性能，采用多项优化：
@@ -561,7 +561,7 @@ model_bearing.html           # 轴承
 
 **智能预警架构流程**
 
-<img src="./t/Icing_Prediction_Flow.png" alt="结冰预测流程" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/5119977bb0bf9efe.png" alt="结冰预测流程" width="800">
 
 **技术优势**
 
@@ -599,7 +599,7 @@ ai.css                       # 样式
 
 **智能诊断架构流程**
 
-<img src="./t/XGBoost_Fault_Prediction_Flow.png" alt="XGBoost故障预测流程" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/7c0e04b4d94ddc84.png" alt="XGBoost故障预测流程" width="800">
 
 **模型架构**
 ```python
@@ -668,7 +668,7 @@ models/bearing-fault-models.js         # 元数据配置
 
 **推理架构**
 
-<img src="./t/bladeFlow.png" alt="叶片检测流程" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/773861b204b26b28.png" alt="叶片检测流程" width="800">
 
 **统一服务器特性**
 
@@ -887,7 +887,7 @@ C++ 服务器 (与叶片检测共用):
 
 **智能告警架构流程**
 
-<img src="./t/Intelligent_Alert_Flow.png" alt="智能告警流程" width="800" loading="eager">
+<img src="https://i.cetsteam.com/imgs/2025/12/07/0074aaf570da3a83.png" alt="智能告警流程" width="800">
 
 **技术创新点**
 - 🚀 **纯前端邮件**: EmailJS方案，无需部署SMTP服务器
