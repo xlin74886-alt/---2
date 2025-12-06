@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "storePassword": "0000001AB710A1AC8E226C1B43FC3BC7D5268928B698E84BCF5BD002B0599C70675326CEAE399AEBAF89",
-          "certpath": "D:/zsmima/lmh.cer",
-          "keyAlias": "alias",
-          "keyPassword": "0000001A863B137474EB0B660A26B9DBA35BE79AC56CC80D7D963158997BCC3E691EC06A0A949880773B",
+          "storePassword": "000000199618F1FF8970D53C90078C5B6D1F120A525B2BEFA9585049FE1C1A356163EB623209510B39",
+          "certpath": "D:/zsmima/RISCV.cer",
+          "keyAlias": "RISCV",
+          "keyPassword": "0000001991303A1DF4E4E5B35E812F4F14A054E80FDC66ABEBE52AAB24CD49794C2FC3CB3115A5C65C",
           "profile": "D:/zsmima/RISVDebug.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "D:/zsmima/dayu800-ai-key.p12"
+          "storeFile": "D:/zsmima/test.p12"
         }
       }
     ],
